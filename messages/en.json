@@ -1,0 +1,66 @@
+{
+  "Hero": {
+    "badge": "🚀 Open for Research & Internships",
+    "title": "AI & Medical Technology Enthusiast",
+    "description": "A highly motivated student passionate about Artificial Intelligence, Biotechnology, Medical Innovation, and Software Development. Building technology-driven solutions for healthcare and real-world challenges.",
+    "viewProjects": "View Projects",
+    "downloadCV": "Download CV",
+    "contactMe": "Contact Me"
+  },
+  "Navbar": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "certifications": "Certifications",
+    "achievements": "Achievements",
+    "contact": "Contact"
+  },
+  "About": {
+    "title": "About Me",
+    "description1": "I'm a high school student with a deep passion for AI, Biotechnology, and Medical Technology. My mission is to bridge cutting-edge technology with healthcare to create solutions that save lives.",
+    "description2": "Currently exploring machine learning applications in disease diagnosis and treatment personalization. I'm actively seeking research opportunities and internships in AI-driven healthcare innovation."
+  },
+  "Skills": {
+    "title": "Skills",
+    "subtitle": "Technologies and tools I work with",
+    "technical": "Technical Skills",
+    "soft": "Soft Skills",
+    "languages": "Languages",
+    "programming": "💻 Programming Languages",
+    "frameworks": "⚛️ Frameworks & Libraries",
+    "ai": "🤖 AI & Data Science",
+    "tools": "🔧 Tools & Platforms",
+    "cybersecurity": "🔒 Cybersecurity",
+    "databases": "🗄️ Databases & APIs"
+  },
+  "Projects": {
+    "title": "Projects",
+    "subtitle": "Innovative solutions for real-world challenges",
+    "clickMore": "Click for more",
+    "features": "Features",
+    "technologies": "Technologies Used",
+    "viewProject": "View Project",
+    "close": "Close"
+  },
+  "Certifications": {
+    "title": "Certifications",
+    "subtitle": "Professional certifications and training programs"
+  },
+  "Achievements": {
+    "title": "Achievements",
+    "subtitle": "Scientific research and academic accomplishments"
+  },
+  "Contact": {
+    "title": "Contact Me",
+    "name": "Your Name",
+    "email": "Your Email",
+    "message": "Your Message",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "success": "✅ Message sent successfully!",
+    "error": "❌ An error occurred. Please try again.",
+    "contactInfo": "Contact Info",
+    "socialLinks": "Social Links",
+    "downloadCV": "Download CV"
+  }
+}
