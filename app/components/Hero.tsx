@@ -1,40 +1,95 @@
 "use client";
 import { motion } from "framer-motion";
-import Image from "next/image";
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { useEffect, useRef } from "react";
+import Typed from 'typed.js';
 
 interface HeroProps {
   onDownloadCV: () => void;
 }
 
 const Hero = ({ onDownloadCV }: HeroProps) => {
+  const typedRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (typedRef.current) {
+      const typed = new Typed(typedRef.current, {
+        strings: [
+          'AI & Medical Technology Enthusiast',
+          'Software Developer',
+          'Biotechnology Researcher',
+          'Innovation Seeker'
+        ],
+        typeSpeed: 60,
+        backSpeed: 40,
+        loop: true,
+      });
+
+      return () => {
+        typed.destroy();
+      };
+    }
+
+    return undefined;
+  }, []);
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     el?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const stats = [
+    { number: 32, label: "Certifications" },
+    { number: 6, label: "Projects" },
+    { number: 5, label: "Languages" },
+    { number: 3, label: "Achievements" },
+  ];
+
   return (
     <section id="hero" className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden">
       {/* Animated Background */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-cyan-900/20 via-black to-black" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-size-[50px_50px] mask-[radial-gradient(ellipse_80%_50%_at_50%_50%,black_70%,transparent_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:50px_50px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,black_70%,transparent_100%)]" />
 
       <div className="absolute top-20 left-10 w-64 h-64 bg-cyan-500 rounded-full filter blur-[100px] opacity-20 animate-pulse" />
       <div className="absolute bottom-20 right-10 w-80 h-80 bg-blue-600 rounded-full filter blur-[120px] opacity-20 animate-pulse delay-1000" />
       
       <div className="text-center z-10 max-w-4xl px-4">
-        {/* Profile Image */}
+        {/* Profile Image - Professional Style */}
         <motion.div
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, type: "spring" }}
-          className="mb-8"
+          initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          transition={{ duration: 0.6, type: "spring", bounce: 0.5 }}
+          className="mb-8 relative"
         >
-          <div className="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-cyan-500/50 shadow-lg shadow-cyan-500/25">
-            <img
-              src="/images/profile.jpg"
-              alt="Ammar"
-              className="w-full h-full object-cover"
-            />
+          {/* Glowing Background */}
+          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full blur-2xl opacity-20 animate-pulse" />
+          
+          {/* Image Container */}
+          <div className="relative w-36 h-36 md:w-40 md:h-40 mx-auto">
+            {/* Border Ring */}
+            <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 animate-spin-slow">
+              <div className="w-full h-full rounded-full bg-black p-1">
+                <div className="relative w-full h-full rounded-full overflow-hidden">
+                  <img
+                    src="/images/profile.jpg"
+                    alt="Ammar Ahmed Adel"
+                    className="w-full h-full object-cover scale-105 hover:scale-110 transition-transform duration-500"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = "https://ui-avatars.com/api/?name=Ammar+Ahmed+Adel&background=06b6d4&color=fff&size=200&bold=true";
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+            
+            {/* Online Status Badge */}
+            <div className="absolute bottom-1 right-1 md:bottom-2 md:right-2">
+              <div className="relative">
+                <div className="w-4 h-4 md:w-5 md:h-5 bg-green-500 rounded-full border-2 border-black animate-pulse" />
+                <div className="absolute inset-0 w-4 h-4 md:w-5 md:h-5 bg-green-500 rounded-full animate-ping opacity-75" />
+              </div>
+            </div>
           </div>
         </motion.div>
 
@@ -64,29 +119,75 @@ const Hero = ({ onDownloadCV }: HeroProps) => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-300 mb-6"
         >
-          AI & Medical Technology Enthusiast
+          <span ref={typedRef} className="text-gray-300" />
         </motion.h2>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-gray-400 max-w-2xl mx-auto mb-10 text-sm sm:text-base md:text-lg leading-relaxed"
+          className="text-gray-400 max-w-2xl mx-auto mb-6 text-sm sm:text-base md:text-lg leading-relaxed"
         >
           A highly motivated student passionate about Artificial Intelligence, Biotechnology,
           Medical Innovation, and Software Development. Building technology-driven
           solutions for healthcare and real-world challenges.
         </motion.p>
 
+        {/* Social Icons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.35 }}
+          className="flex justify-center gap-6 mb-8"
+        >
+          <a
+            href="https://github.com/ammarwadel-gif"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-400 hover:text-cyan-400 transition-all duration-300 text-2xl hover:scale-110"
+          >
+            <FaGithub />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/ammarahmed-d/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-400 hover:text-cyan-400 transition-all duration-300 text-2xl hover:scale-110"
+          >
+            <FaLinkedin />
+          </a>
+          <a
+            href="mailto:ammarwadel@gmail.com"
+            className="text-gray-400 hover:text-cyan-400 transition-all duration-300 text-2xl hover:scale-110"
+          >
+            <FaEnvelope />
+          </a>
+        </motion.div>
+
+        {/* Stats */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
+          className="flex justify-center gap-8 mb-10"
+        >
+          {stats.map((stat, idx) => (
+            <div key={idx} className="text-center">
+              <div className="text-2xl md:text-3xl font-bold text-cyan-400">{stat.number}+</div>
+              <div className="text-xs text-gray-500">{stat.label}</div>
+            </div>
+          ))}
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.45 }}
           className="flex flex-wrap gap-4 justify-center"
         >
           <button
             onClick={() => scrollTo("projects")}
-            className="group px-5 sm:px-6 py-2.5 sm:py-3 bg-linear-to-r from-cyan-500 to-blue-500 rounded-lg font-semibold hover:scale-105 transition-all duration-300 shadow-lg shadow-cyan-500/25 flex items-center gap-2"
+            className="group px-5 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg font-semibold hover:scale-105 transition-all duration-300 shadow-lg shadow-cyan-500/25 flex items-center gap-2"
           >
             <span>View Projects</span>
             <span className="group-hover:translate-x-1 transition-transform">→</span>
