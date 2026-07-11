@@ -1,11 +1,20 @@
 "use client";
-import { useState } from "react";
+import { SyntheticEvent, useState } from "react";
 import { motion } from "framer-motion";
 
-const Certifications = () => {
-  const [selectedCert, setSelectedCert] = useState<any>(null);
+type Certification = {
+  id: number;
+  name: string;
+  issuer: string;
+  year: string;
+  image: string;
+  score?: string;
+};
 
-  const certificates = [
+const Certifications = () => {
+  const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
+
+  const certificates: Certification[] = [
     {
       id: 1,
       name: "Digital Egypt Cubs Initiative - Nanodegree",
@@ -121,6 +130,152 @@ const Certifications = () => {
       score: "75%",
       image: "/images/certificates/WhatsApp Image 2026-06-08 at 22.46.36.jpeg",
     },
+    // ===== شهادات M3aarf الجديدة =====
+    {
+      id: 16,
+      name: "Applied & Surface Anatomy",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999861.jpg",
+    },
+    {
+      id: 17,
+      name: "IELTS",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999862.jpg",
+    },
+    {
+      id: 18,
+      name: "Medical Terms in English",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999863.jpg",
+    },
+    {
+      id: 19,
+      name: "American English",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999864.jpg",
+    },
+    {
+      id: 20,
+      name: "Italian Language",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999865.jpg",
+    },
+    {
+      id: 21,
+      name: "Italian Language - Course 2",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999866.jpg",
+    },
+    {
+      id: 22,
+      name: "C++ Programming",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999867.jpg",
+    },
+    {
+      id: 23,
+      name: "French Language",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999868.jpg",
+    },
+    {
+      id: 24,
+      name: "Information Security",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999869.jpg",
+    },
+    {
+      id: 25,
+      name: "Excel VBA",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999870.jpg",
+    },
+    {
+      id: 26,
+      name: "Anatomy of Lymphatic System",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999871.jpg",
+    },
+    {
+      id: 27,
+      name: "AI - Artificial Intelligence",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999872.jpg",
+    },
+    {
+      id: 28,
+      name: "UI/UX - User Interface Design",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999873.jpg",
+    },
+    {
+      id: 29,
+      name: "Listening & Understanding Skills",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999876.jpg",
+    },
+    {
+      id: 30,
+      name: "Chat GPT For Beginners",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999879.jpg",
+    },
+    {
+      id: 31,
+      name: "Anatomy Basic",
+      issuer: "M3aarf Platform",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999880.jpg",
+    },
+    {
+      id: 32,
+      name: "Professional PowerPoint",
+      issuer: "M3aarf Platform - Learn With Dr Abdelrahman",
+      year: "2025",
+      score: "Certificate of Achievement",
+      image: "/images/certificates/m3aarf/5951823949630999862 (1).jpg",
+    },
+    // ===== شهادة EF SET الجديدة B1 =====
+    {
+      id: 33,
+      name: "EF SET English Certificate - B1 Intermediate",
+      issuer: "EF SET",
+      year: "2026",
+      score: "47/100 - B1 Intermediate",
+      image: "/images/certificates/m3aarf/5951823949630999938.jpg",
+    },
   ];
 
   return (
@@ -136,7 +291,7 @@ const Certifications = () => {
           <h2 className="text-3xl md:text-4xl font-bold mb-2 text-gradient">
             Certifications
           </h2>
-          <div className="w-16 h-0.5 bg-linear-to-r from-cyan-500 to-blue-500 mx-auto rounded-full" />
+          <div className="w-16 h-0.5 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto rounded-full" />
           <p className="text-gray-400 mt-4">
             Professional certifications and training programs
           </p>
@@ -148,7 +303,7 @@ const Certifications = () => {
               key={cert.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: idx * 0.03 }}
+              transition={{ duration: 0.5, delay: idx * 0.015 }}
               viewport={{ once: true }}
               onClick={() => setSelectedCert(cert)}
               className="bg-gray-800/50 rounded-xl overflow-hidden border border-gray-700 hover:border-cyan-500/50 transition-all cursor-pointer hover:scale-105"
@@ -169,7 +324,7 @@ const Certifications = () => {
                 </h3>
                 <p className="text-cyan-400 text-xs">{cert.issuer}</p>
                 {cert.score && (
-                  <p className="text-green-400 text-xs mt-1">Score: {cert.score}</p>
+                  <p className="text-green-400 text-xs mt-1">{cert.score}</p>
                 )}
                 <div className="flex justify-between items-center mt-2">
                   <span className="text-gray-500 text-xs">{cert.year}</span>
@@ -208,7 +363,7 @@ const Certifications = () => {
               <div className="mt-4 flex justify-end">
                 <button
                   onClick={() => setSelectedCert(null)}
-                  className="px-4 py-2 bg-linear-to-r from-cyan-500 to-blue-500 rounded-lg text-sm"
+                  className="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg text-sm"
                 >
                   Close
                 </button>
