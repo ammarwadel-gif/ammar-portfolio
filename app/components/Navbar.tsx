@@ -6,7 +6,7 @@ const Navbar = () => {
     el?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const links = ["About", "Skills", "Projects", "Contact"];
+  const links = ["About", "Skills", "Experience", "Projects", "Certifications", "Achievements", "Contact"];
 
   return (
     <nav className="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-gray-800">

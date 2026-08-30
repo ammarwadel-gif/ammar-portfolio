@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
+import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import Certifications from "./components/Certifications";
 import Achievements from "./components/Achievements";
@@ -12,9 +13,7 @@ const handleDownloadCV = () => {
   const link = document.createElement("a");
   link.href = "/files/Ammar-CV.pdf";
   link.download = "Ammar-CV.pdf";
-  document.body.appendChild(link);
   link.click();
-  document.body.removeChild(link);
 };
 
 export default function Home() {
@@ -24,6 +23,7 @@ export default function Home() {
       <Hero onDownloadCV={handleDownloadCV} />
       <About />
       <Skills />
+      <Experience />
       <Projects />
       <Certifications />
       <Achievements />
